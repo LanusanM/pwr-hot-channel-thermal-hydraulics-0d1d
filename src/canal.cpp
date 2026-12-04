@@ -73,3 +73,25 @@ std::vector<double> profil_temperature_gaine(const std::vector<double>& T, doubl
     }
     return T_gaine;
 }
+
+
+std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine,
+                                              double puissance, double H, int N,
+                                              double r_pastille, double r_gaine_int,
+                                              double r_gaine_ext, double k_gaine,
+                                              double h_jeu, double k_UO2) {
+    std::vector<double> w = poids_cosinus(H, N);
+    double dz = H / N;
+    std::vector<double> T_centre(N);
+
+    for (int i = 0; i < N; i++) {
+        double q_lin = puissance * w[i] / dz;  // puissance linéique [W/m]
+
+        double dT_gaine    = q_lin * std::log(r_gaine_ext / r_gaine_int) / (2. * pi * k_gaine);
+        double dT_jeu      = q_lin / (2. * pi * r_pastille * h_jeu);
+        double dT_pastille = q_lin / (4. * pi * k_UO2);
+
+        T_centre[i] = T_gaine[i] + dT_gaine + dT_jeu + dT_pastille;
+    }
+    return T_centre;
+}

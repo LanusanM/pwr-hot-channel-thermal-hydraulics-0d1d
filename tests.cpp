@@ -49,6 +49,27 @@ int main() {
 
 
 
+
+
+
+    std::vector<double> T_centre = profil_temperature_centre(T_gaine, 65000., 3.66, 10,
+                                                            4.1e-3, 4.18e-3, 4.75e-3,
+                                                            17., 5000., 3.);
+    double Tc_max = T_centre[0];
+    int ic_max = 0;
+    for (int i = 1; i < 10; i++) {
+        if (T_centre[i] > Tc_max) {
+            Tc_max = T_centre[i];
+            ic_max = i;
+        }
+    }
+    
+    assert(std::abs(Tc_max - 1312.75) < 0.1);  // valeur attendue
+    assert(ic_max == 5);                         // presque au milieu
+    assert(Tc_max < 2840.);                      // loin de la fusion de l'UO2
+
+
+
     return 0;
 
 
