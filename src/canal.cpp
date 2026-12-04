@@ -4,53 +4,53 @@
 #include "constantes.hpp"
 
 
-double temperature_sortie(double T_entree, double puissance, double debit, double cp) {
-    return T_entree + puissance / (debit*cp);
+double temperature_sortie(const Parametres& p) {
+    return p.T_entree + p.puissance / (p.debit*p.cp);
 }
 
 
-std::vector<double> profil_temperature(double T_entree, double puissance, double debit, double cp, int N) {
-    std::vector<double> T(N+1);
+std::vector<double> profil_temperature(const Parametres& p) {
+    std::vector<double> T(p.N+1);
 
-    T[0] = T_entree;
-    for (int i = 0; i < N ;i++ ){
-        T[i+1] = T[i] + (puissance/N) / (debit*cp);
+    T[0] = p.T_entree;
+    for (int i = 0; i < p.N ;i++ ){
+        T[i+1] = T[i] + (p.puissance/p.N) / (p.debit*p.cp);
     }
 
     return T;
 
 }
 
-std::vector<double> profil_temperature_cosinus(double T_entree, double puissance, double debit, double cp, double H, int N) {
-    std::vector<double> T(N+1);
-    std::vector<double> w(N);
+std::vector<double> profil_temperature_cosinus(const Parametres& p) {
+    std::vector<double> T(p.N+1);
+    std::vector<double> w(p.N);
 
     double somme = 0.;
-    for (int i = 0; i < N ; i++){
-        double z = (i+0.5) * H/N;
-        w[i] = cos(pi * (z-H/2)/H);
+    for (int i = 0; i < p.N ; i++){
+        double z = (i+0.5) * p.H/p.N;
+        w[i] = cos(pi * (z-p.H/2)/p.H);
         somme += w[i] ;
     }
 
-    T[0]= T_entree;
-    for (int i = 0; i < N ; i++){
-        T[i+1] = T[i] +(puissance * w[i] / somme ) / (debit*cp);
+    T[0]= p.T_entree;
+    for (int i = 0; i < p.N ; i++){
+        T[i+1] = T[i] +(p.puissance * w[i] / somme ) / (p.debit*p.cp);
     }
 
     return T;
 }
 
-std::vector<double> poids_cosinus(double H, int N){
-    std::vector<double> w(N);
+std::vector<double> poids_cosinus(const Parametres& p){
+    std::vector<double> w(p.N);
 
     double somme = 0.;
-    for (int i = 0; i < N ; i++){
-        double z = (i+0.5) * H/N;
-        w[i] = cos(pi * (z-H/2)/H);
+    for (int i = 0; i < p.N ; i++){
+        double z = (i+0.5) * p.H/p.N;
+        w[i] = cos(pi * (z-p.H/2)/p.H);
         somme += w[i] ;
     }
 
-    for (int i = 0; i < N ; i++){
+    for (int i = 0; i < p.N ; i++){
         w[i] = w[i]/somme;
     }
 
@@ -59,37 +59,34 @@ std::vector<double> poids_cosinus(double H, int N){
 }
 
 
-std::vector<double> profil_temperature_gaine(const std::vector<double>& T, double puissance, double H, int N, double D, double h){
-    std::vector<double> w = poids_cosinus(H, N);
-    double dz = H/N;
-    double surface =  pi * D * dz ;
-    std::vector<double> T_gaine(N);
 
-    for (int i = 0; i < N; i++) {
-        double P_maille = puissance * w[i] ;
+std::vector<double> profil_temperature_gaine(const std::vector<double>& T, const Parametres& p){
+    std::vector<double> w = poids_cosinus(p);
+    double dz = p.H/p.N;
+    double surface =  pi * p.D * dz ;
+    std::vector<double> T_gaine(p.N);
+
+    for (int i = 0; i < p.N; i++) {
+        double P_maille = p.puissance * w[i] ;
         double q = P_maille / surface ;
         double T_eau = (T[i]+T[i+1])/2;
-        T_gaine[i] = T_eau + q / h ;
+        T_gaine[i] = T_eau + q / p.h ;
     }
     return T_gaine;
 }
 
 
-std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine,
-                                              double puissance, double H, int N,
-                                              double r_pastille, double r_gaine_int,
-                                              double r_gaine_ext, double k_gaine,
-                                              double h_jeu, double k_UO2) {
-    std::vector<double> w = poids_cosinus(H, N);
-    double dz = H / N;
-    std::vector<double> T_centre(N);
+std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine, const Parametres& p) {
+    std::vector<double> w = poids_cosinus(p);
+    double dz = p.H / p.N;
+    std::vector<double> T_centre(p.N);
 
-    for (int i = 0; i < N; i++) {
-        double q_lin = puissance * w[i] / dz;  // puissance linéique [W/m]
+    for (int i = 0; i < p.N; i++) {
+        double q_lin = p.puissance * w[i] / dz;  // puissance linéique [W/m]
 
-        double dT_gaine    = q_lin * std::log(r_gaine_ext / r_gaine_int) / (2. * pi * k_gaine);
-        double dT_jeu      = q_lin / (2. * pi * r_pastille * h_jeu);
-        double dT_pastille = q_lin / (4. * pi * k_UO2);
+        double dT_gaine    = q_lin * std::log(p.r_gaine_ext / p.r_gaine_int) / (2. * pi * p.k_gaine);
+        double dT_jeu      = q_lin / (2. * pi * p.r_pastille * p.h_jeu);
+        double dT_pastille = q_lin / (4. * pi * p.k_UO2);
 
         T_centre[i] = T_gaine[i] + dT_gaine + dT_jeu + dT_pastille;
     }

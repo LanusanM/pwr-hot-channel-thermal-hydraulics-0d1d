@@ -1,12 +1,36 @@
 #pragma once
 
-double temperature_sortie(double T_entree, double puissance, double debit, double cp);
-std::vector<double> profil_temperature(double T_entree, double puissance, double debit, double cp, int N);
-std::vector<double> profil_temperature_cosinus(double T_entree, double puissance, double debit, double cp, double H, int N);
-std::vector<double> poids_cosinus(double H, int N);
-std::vector<double> profil_temperature_gaine(const std::vector<double>& T, double puissance, double H, int N, double D, double h);
-std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine,double puissance, double H, int N,
-                                              double r_pastille, double r_gaine_int,
-                                              double r_gaine_ext, double k_gaine,
-                                              double h_jeu, double k_UO2);
+struct Parametres {
+    // --- Écoulement ---
+    double T_entree  = 290.;     // température d'entrée de l'eau [°C]
+    double debit     = 0.3;      // débit massique [kg/s]
+    double cp        = 5500.;    // capacité thermique de l'eau [J/(kg.K)]
+    double h         = 35000.;   // coefficient d'échange gaine/eau [W/(m2.K)]
+
+    // --- Puissance ---
+    double puissance = 65000.;   // puissance totale du crayon [W]
+
+    // --- Géométrie ---
+    double H           = 3.66;     // hauteur chauffante [m]
+    double D           = 9.5e-3;   // diamètre extérieur du crayon [m]
+    double r_pastille  = 4.1e-3;   // rayon de la pastille [m]
+    double r_gaine_int = 4.18e-3;  // rayon intérieur de la gaine [m]
+    double r_gaine_ext = 4.75e-3;  // rayon extérieur de la gaine [m]
+
+    // --- Matériaux ---
+    double k_gaine = 17.;    // conductivité du Zircaloy [W/(m.K)]
+    double h_jeu   = 5000.;  // conductance du jeu pastille-gaine [W/(m2.K)]
+    double k_UO2   = 3.;     // conductivité de l'UO2 [W/(m.K)]
+
+    // --- Maillage ---
+    int N = 10;  // nombre de mailles axiales [-]
+};
+
+
+double temperature_sortie(const Parametres& p);
+std::vector<double> profil_temperature(const Parametres& p);
+std::vector<double> profil_temperature_cosinus(const Parametres& p);
+std::vector<double> poids_cosinus(const Parametres& p);
+std::vector<double> profil_temperature_gaine(const Parametres& p);
+std::vector<double> profil_temperature_centre(const Parametres& p);
 
