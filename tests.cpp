@@ -3,6 +3,7 @@
 #include <cmath>
 #include "constantes.hpp"
 #include "canal.hpp"
+#include "cinetique.hpp"
 
 
 
@@ -20,8 +21,17 @@ int main() {
     std::cout << "T gaine maille 7  = " << T_gaine[7] << std::endl;  // 342.26
     std::cout << "T centre maille 5 = " << T_centre[5] << std::endl; // 1312.75  
     std::cout << "h = " << coefficient_echange(p) << std::endl; // 1312.75 
-    
-    
+
+
+
+    ParametresCinetique pc;
+    double rho = 0.1 * pc.beta;
+
+    std::cout << "n (rho = 0, 1 s)         = " << puissance_finale(0.,  1.,   1e-4, pc) << std::endl;  // 1
+    std::cout << "n (saut prompt, 0.05 s)  = " << puissance_finale(rho, 0.05, 1e-4, pc) << std::endl;  // 1.1115
+    std::cout << "n (rho = 0.1 beta, 1 s)  = " << puissance_finale(rho, 1.,   1e-2, pc) << std::endl;  // 1.1210
+        
+        
     
     return 0;
 
