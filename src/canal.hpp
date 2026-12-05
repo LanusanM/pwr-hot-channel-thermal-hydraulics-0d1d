@@ -31,6 +31,6 @@ double temperature_sortie(const Parametres& p);
 std::vector<double> profil_temperature(const Parametres& p);
 std::vector<double> profil_temperature_cosinus(const Parametres& p);
 std::vector<double> poids_cosinus(const Parametres& p);
-std::vector<double> profil_temperature_gaine(const Parametres& p);
-std::vector<double> profil_temperature_centre(const Parametres& p);
+std::vector<double> profil_temperature_gaine(const std::vector<double>& T, const Parametres& p);
+std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine, const Parametres& p);
 
