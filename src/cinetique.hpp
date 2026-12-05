@@ -9,4 +9,5 @@ struct ParametresCinetique {
 
 
 double puissance_finale(double rho, double t_final, double dt, const ParametresCinetique& pc);
+double puissance_finale_implicite(double rho, double t_final, double dt, const ParametresCinetique& pc);
 

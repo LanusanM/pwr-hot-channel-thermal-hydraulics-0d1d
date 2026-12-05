@@ -30,6 +30,11 @@ int main() {
     std::cout << "n (rho = 0, 1 s)         = " << puissance_finale(0.,  1.,   1e-4, pc) << std::endl;  // 1
     std::cout << "n (saut prompt, 0.05 s)  = " << puissance_finale(rho, 0.05, 1e-4, pc) << std::endl;  // 1.1115
     std::cout << "n (rho = 0.1 beta, 1 s)  = " << puissance_finale(rho, 1.,   1e-2, pc) << std::endl;  // 1.1210
+
+
+    std::cout << "n (rho = 0, 1 s)         = " << puissance_finale_implicite(0.,  1.,   1e-4, pc) << std::endl;  // 1
+    std::cout << "n (saut prompt, 0.05 s)  = " << puissance_finale_implicite(rho, 0.05, 1e-4, pc) << std::endl;  // 1.1115
+    std::cout << "n (rho = 0.1 beta, 1 s)  = " << puissance_finale_implicite(rho, 1.,   1e-2, pc) << std::endl;  // 1.1210
         
         
     
