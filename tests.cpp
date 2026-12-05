@@ -18,7 +18,10 @@ int main() {
 
     std::cout << "T sortie       = " << T_s << std::endl;          // 329.394
     std::cout << "T gaine maille 7  = " << T_gaine[7] << std::endl;  // 342.26
-    std::cout << "T centre maille 5 = " << T_centre[5] << std::endl; // 1312.75                         
+    std::cout << "T centre maille 5 = " << T_centre[5] << std::endl; // 1312.75   
+    
+    
+    double h = coefficient_echange(p);
     
     return 0;
 

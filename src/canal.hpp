@@ -24,7 +24,13 @@ struct Parametres {
 
     // --- Maillage ---
     int N = 10;  // nombre de mailles axiales [-]
+
+    double pas = 12.6e-3;
+    double mu = 8.6e-5;
+    double k_eau = 0.54;
+
 };
+
 
 
 double temperature_sortie(const Parametres& p);
@@ -33,4 +39,5 @@ std::vector<double> profil_temperature_cosinus(const Parametres& p);
 std::vector<double> poids_cosinus(const Parametres& p);
 std::vector<double> profil_temperature_gaine(const std::vector<double>& T, const Parametres& p);
 std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine, const Parametres& p);
+double coefficient_echange(const Parametres& p);
 

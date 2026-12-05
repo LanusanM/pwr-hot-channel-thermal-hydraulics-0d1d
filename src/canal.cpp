@@ -92,3 +92,16 @@ std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine
     }
     return T_centre;
 }
+
+
+double coefficient_echange(const Parametres& p){
+    double A = p.pas*p.pas - pi * p.D*p.D /4;
+    double Dh = (4*A) / (pi*p.D);
+    double G = p.debit / A;
+    double Re = G*Dh / p.mu;
+    double Pr = p.cp*p.mu / p.k_eau;
+    double Nu = 0.023 *std::pow(Re, 0.8)* std::pow(Pr, 0.4);
+    double h = Nu * p.k_eau / Dh;
+
+    return h;
+}
