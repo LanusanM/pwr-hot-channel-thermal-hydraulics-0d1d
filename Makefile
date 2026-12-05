@@ -26,6 +26,6 @@ test: tests
 	./tests
 
 clean:
-	rm -f src/*.o $(EXE) tests
+	rm -f src/*.o $(EXE) tests *.png *.csv
 
 .PHONY: test clean

@@ -27,16 +27,38 @@ int main() {
     ParametresCinetique pc;
     double rho = 0.1 * pc.beta;
 
+      std::cout << " ////EXPLICITE//// " << std::endl; 
+
     std::cout << "n (rho = 0, 1 s)         = " << puissance_finale(0.,  1.,   1e-4, pc) << std::endl;  // 1
     std::cout << "n (saut prompt, 0.05 s)  = " << puissance_finale(rho, 0.05, 1e-4, pc) << std::endl;  // 1.1115
-    std::cout << "n (rho = 0.1 beta, 1 s)  = " << puissance_finale(rho, 1.,   1e-2, pc) << std::endl;  // 1.1210
+    std::cout << "n (rho = 0.1 beta, 1 s)  = " << puissance_finale(rho, 1.,   1e-4, pc) << std::endl;  // 1.1210
 
+    std::cout << " ////IMPLICITE//// " << std::endl; 
 
     std::cout << "n (rho = 0, 1 s)         = " << puissance_finale_implicite(0.,  1.,   1e-4, pc) << std::endl;  // 1
     std::cout << "n (saut prompt, 0.05 s)  = " << puissance_finale_implicite(rho, 0.05, 1e-4, pc) << std::endl;  // 1.1115
     std::cout << "n (rho = 0.1 beta, 1 s)  = " << puissance_finale_implicite(rho, 1.,   1e-2, pc) << std::endl;  // 1.1210
-        
-        
+
+    
+    
+    std::cout << "rho_cr (700, 310) = " << reactivite_contre_reaction(700., 310., pc) << std::endl;  // 0
+    std::cout << "rho_cr (710, 310) = " << reactivite_contre_reaction(710., 310., pc) << std::endl;  // -2.5e-4
+    std::cout << "rho_cr (700, 312) = " << reactivite_contre_reaction(700., 312., pc) << std::endl;  // -6e-4
+    std::cout << "rho_cr (710, 312) = " << reactivite_contre_reaction(710., 312., pc) << std::endl;  // -8.5e-4
+
+
+
+    double rho_ext = 0.1 * pc.beta;
+    std::cout << "couplee, 1 s   = " << puissance_couplee(rho_ext, 1.,   1e-3, pc) << std::endl;  // 1.0419
+    std::cout << "couplee, 10 s  = " << puissance_couplee(rho_ext, 10.,  1e-3, pc) << std::endl;  // 1.0508
+    std::cout << "couplee, 100 s = " << puissance_couplee(rho_ext, 100., 1e-3, pc) << std::endl;  // 1.0665
+
+
+    std::cout << "inertie, 1 s   = " << puissance_couplee_inertie(rho_ext, 1.,   1e-3, pc) << std::endl;  // 1.0875
+    std::cout << "inertie, 10 s  = " << puissance_couplee_inertie(rho_ext, 10.,  1e-3, pc) << std::endl;  // 1.0573
+    std::cout << "inertie, 100 s = " << puissance_couplee_inertie(rho_ext, 100., 1e-3, pc) << std::endl;  // 1.0666
+                
+            
     
     return 0;
 
