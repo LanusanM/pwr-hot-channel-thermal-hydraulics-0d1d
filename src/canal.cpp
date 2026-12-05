@@ -10,6 +10,7 @@ double temperature_sortie(const Parametres& p) {
 
 
 std::vector<double> profil_temperature(const Parametres& p) {
+
     std::vector<double> T(p.N+1);
 
     T[0] = p.T_entree;
@@ -20,6 +21,7 @@ std::vector<double> profil_temperature(const Parametres& p) {
     return T;
 
 }
+
 
 std::vector<double> profil_temperature_cosinus(const Parametres& p) {
     std::vector<double> T(p.N+1);
@@ -40,6 +42,7 @@ std::vector<double> profil_temperature_cosinus(const Parametres& p) {
     return T;
 }
 
+
 std::vector<double> poids_cosinus(const Parametres& p){
     std::vector<double> w(p.N);
 
@@ -59,7 +62,6 @@ std::vector<double> poids_cosinus(const Parametres& p){
 }
 
 
-
 std::vector<double> profil_temperature_gaine(const std::vector<double>& T, const Parametres& p){
     std::vector<double> w = poids_cosinus(p);
     double dz = p.H/p.N;
@@ -70,7 +72,7 @@ std::vector<double> profil_temperature_gaine(const std::vector<double>& T, const
         double P_maille = p.puissance * w[i] ;
         double q = P_maille / surface ;
         double T_eau = (T[i]+T[i+1])/2;
-        T_gaine[i] = T_eau + q / p.h ;
+        T_gaine[i] = T_eau + q / coefficient_echange(p) ;
     }
     return T_gaine;
 }
