@@ -4,6 +4,7 @@
 #include "constantes.hpp"
 #include "canal.hpp"
 #include "cinetique.hpp"
+#include "thomas.hpp"
 
 
 
@@ -68,6 +69,9 @@ int main() {
     std::cout << "T sortie 1 s   = " << T_canal[p.N - 1] << std::endl;  // 333.235
     for (int k = 0; k < 400; k++) pas_canal(T_canal, 71500., 0.01, p); // 5 s
     std::cout << "T sortie 5 s   = " << T_canal[p.N - 1] << std::endl;  // 333.333
+
+    std::vector<double> x = thomas({0., -1., -1.}, {2., 2., 2.}, {-1., -1., 0.}, {0., 0., 4.});
+std::cout << "thomas : x = " << x[0] << " " << x[1] << " " << x[2] << std::endl;  // 1 2 3
             
     
     return 0;
