@@ -105,19 +105,23 @@ void transitoire_csv(double rho_ext, double t_final, double dt, const Parametres
     int nb_pas = std::round(t_final / dt);
 
     double T_comb = pc.T_comb_ref;
+    double T_mod = pc.T_mod_ref;
 
     std::ofstream fichier(nom_fichier);   // crée (ou écrase) le fichier
-    fichier << "t,n,T_comb" << std::endl;
-    fichier << 0. << "," << n << "," << T_comb << std::endl;        // même syntaxe que std::cout
+    fichier << "t,n,T_comb,T_mod" << std::endl;
+    fichier << 0. << "," << n << "," << T_comb << "," << T_mod << std::endl;       // même syntaxe que std::cout
 
     for (int k = 0 ; k< nb_pas ; k++) {
-        double rho = rho_ext + reactivite_contre_reaction(T_comb, pc.T_mod_ref, pc);
+        double rho = rho_ext + reactivite_contre_reaction(T_comb, T_mod, pc);
         pas_cinetique(n, C, rho, dt, pc);
-        double T_eq = pc.T_mod_ref + (pc.T_comb_ref - pc.T_mod_ref) * n;
+        double T_mod_eq = pc.T_entree + (pc.T_mod_ref - pc.T_entree) * n;
+        T_mod = (T_mod + dt / pc.tau_mod * T_mod_eq) / (1. + dt / pc.tau_mod);
+        double T_eq = T_mod + (pc.T_comb_ref - pc.T_mod_ref) * n;
         T_comb = (T_comb + dt / pc.tau_comb * T_eq) / (1+ dt/pc.tau_comb);
         if (k % 10 == 9) {
             double t = (k + 1) * dt;
-            fichier << t << "," << n << "," << T_comb << std::endl;
+            fichier << t  << "," << n << "," << T_comb << "," << T_mod << std::endl;
+            
         }
     }
 }

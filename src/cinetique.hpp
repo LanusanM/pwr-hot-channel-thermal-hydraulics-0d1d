@@ -12,6 +12,8 @@ struct ParametresCinetique {
     double T_mod_ref = 310. ; // température moyenne de l'eau au nominal
 
     double tau_comb = 5.; // temps caractéristique
+    double T_entree = 290. ;
+    double tau_mod = 2.;
 
 
 };
