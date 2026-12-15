@@ -1,29 +1,29 @@
 #pragma once
 
 struct Parametres {
-    // --- Écoulement ---
+    // Écoulement 
     double T_entree  = 290.;     // température d'entrée de l'eau [°C]
     double debit     = 0.3;      // débit massique [kg/s]
     double cp        = 5500.;    // capacité thermique de l'eau [J/(kg.K)]
     double h         = 35000.;   // coefficient d'échange gaine/eau [W/(m2.K)]
 
-    // --- Puissance ---
+    // Puissance 
     double puissance = 65000.;   // puissance totale du crayon [W]
 
-    // --- Géométrie ---
+    // Géométrie 
     double H           = 3.66;     // hauteur chauffante [m]
     double D           = 9.5e-3;   // diamètre extérieur du crayon [m]
     double r_pastille  = 4.1e-3;   // rayon de la pastille [m]
     double r_gaine_int = 4.18e-3;  // rayon intérieur de la gaine [m]
     double r_gaine_ext = 4.75e-3;  // rayon extérieur de la gaine [m]
 
-    // --- Matériaux ---
+    // Matériaux 
     double k_gaine = 17.;    // conductivité du Zircaloy [W/(m.K)]
     double h_jeu   = 5000.;  // conductance du jeu pastille-gaine [W/(m2.K)]
     double k_UO2   = 3.;     // conductivité de l'UO2 [W/(m.K)]
 
-    // --- Maillage ---
-    int N = 10;  // nombre de mailles axiales [-]
+    // Maillage 
+    int N = 10;  // nombre de mailles 
 
     double pas = 12.6e-3;
     double mu = 8.6e-5;
