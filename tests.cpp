@@ -57,7 +57,17 @@ int main() {
     std::cout << "inertie, 1 s   = " << puissance_couplee_inertie(rho_ext, 1.,   1e-3, pc) << std::endl;  // 1.0875
     std::cout << "inertie, 10 s  = " << puissance_couplee_inertie(rho_ext, 10.,  1e-3, pc) << std::endl;  // 1.0573
     std::cout << "inertie, 100 s = " << puissance_couplee_inertie(rho_ext, 100., 1e-3, pc) << std::endl;  // 1.0666
-                
+
+
+    std::vector<double> profil_init = profil_temperature_cosinus(p);
+    std::vector<double> T_canal(profil_init.begin() + 1, profil_init.end());   // T_canal[i] = sortie de la maille i
+
+    for (int k = 0; k < 50; k++) pas_canal(T_canal, 71500., 0.01, p);  // 0.5 s
+    std::cout << "T sortie 0.5 s = " << T_canal[p.N - 1] << std::endl;  // 332.016
+    for (int k = 0; k < 50; k++) pas_canal(T_canal, 71500., 0.01, p);  // 1 s
+    std::cout << "T sortie 1 s   = " << T_canal[p.N - 1] << std::endl;  // 333.235
+    for (int k = 0; k < 400; k++) pas_canal(T_canal, 71500., 0.01, p); // 5 s
+    std::cout << "T sortie 5 s   = " << T_canal[p.N - 1] << std::endl;  // 333.333
             
     
     return 0;

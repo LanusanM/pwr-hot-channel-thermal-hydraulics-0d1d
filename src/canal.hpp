@@ -28,6 +28,7 @@ struct Parametres {
     double pas = 12.6e-3;
     double mu = 8.6e-5;
     double k_eau = 0.54;
+    double rho_eau = 705.; // (kg/m³, eau à 310 °C et 155 bar)
 
 };
 
@@ -40,4 +41,6 @@ std::vector<double> poids_cosinus(const Parametres& p);
 std::vector<double> profil_temperature_gaine(const std::vector<double>& T, const Parametres& p);
 std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine, const Parametres& p);
 double coefficient_echange(const Parametres& p);
+void pas_canal(std::vector<double>& T, double puissance, double dt, const Parametres& p);
+double section_passage(const Parametres& p);
 

@@ -107,3 +107,22 @@ double coefficient_echange(const Parametres& p){
 
     return h;
 }
+
+double section_passage(const Parametres& p) {
+    return p.pas * p.pas - pi * p.D * p.D / 4.;
+}
+
+
+void pas_canal(std::vector<double>& T, double puissance, double dt, const Parametres& p) {
+    std::vector<double> w = poids_cosinus(p);
+    double dz = p.H / p.N;
+    double M  = p.rho_eau * section_passage(p) * dz * p.cp;  // capacité thermique d'une maille [J/K]
+    double F  = p.debit * p.cp;                               // flux d'enthalpie par degré [W/K]
+
+    double T_dessous = p.T_entree;  // pour la maille 0, l'eau vient de l'entrée
+    for (int i = 0; i < p.N; i++) {
+        double q = puissance * w[i];  // chaleur reçue par la maille [W]
+        T[i] = (M / dt * T[i] + F * T_dessous + q) / (M / dt + F);
+        T_dessous = T[i];             
+    }
+}
