@@ -6,6 +6,7 @@
 #include "cinetique.hpp"
 #include "thomas.hpp"
 #include "crayon.hpp"
+#include "couplage.hpp"
 
 
 
@@ -93,6 +94,8 @@ int main() {
         std::cout << "pastille t = " << t_past << " s : T centre = " << T_anneaux[0] << std::endl;
     }
     // attendu : 664.67 / 1068.54 / 1226.64 / 1227.87
+
+    std::cout << "T surface pastille = " << temperature_surface_pastille(310., 20000., p) << std::endl;  // 508.72
     
             
     
