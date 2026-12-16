@@ -1,4 +1,5 @@
 #pragma once
+#include <vector>
 
 struct Parametres {
     // Écoulement 
@@ -46,5 +47,4 @@ std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine
 double coefficient_echange(const Parametres& p);
 void pas_canal(std::vector<double>& T, double puissance, double dt, const Parametres& p);
 double section_passage(const Parametres& p);
-
 
