@@ -30,6 +30,9 @@ struct Parametres {
     double k_eau = 0.54;
     double rho_eau = 705.; // (kg/m³, eau à 310 °C et 155 bar)
 
+    double rho_UO2 = 10400.; 
+    double cp_UO2 = 300.;
+
 };
 
 
@@ -43,4 +46,5 @@ std::vector<double> profil_temperature_centre(const std::vector<double>& T_gaine
 double coefficient_echange(const Parametres& p);
 void pas_canal(std::vector<double>& T, double puissance, double dt, const Parametres& p);
 double section_passage(const Parametres& p);
+
 

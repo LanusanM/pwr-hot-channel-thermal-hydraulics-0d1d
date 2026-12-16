@@ -5,6 +5,7 @@
 #include "canal.hpp"
 #include "cinetique.hpp"
 #include "thomas.hpp"
+#include "crayon.hpp"
 
 
 
@@ -71,7 +72,10 @@ int main() {
     std::cout << "T sortie 5 s   = " << T_canal[p.N - 1] << std::endl;  // 333.333
 
     std::vector<double> x = thomas({0., -1., -1.}, {2., 2., 2.}, {-1., -1., 0.}, {0., 0., 4.});
-std::cout << "thomas : x = " << x[0] << " " << x[1] << " " << x[2] << std::endl;  // 1 2 3
+    std::cout << "thomas : x = " << x[0] << " " << x[1] << " " << x[2] << std::endl;  // 1 2 3
+
+    std::vector<double> T_past = conduction_pastille(27440., 500., 10, p);
+    std::cout << "T centre pastille = " << T_past[0] << std::endl;  // 1227.87
             
     
     return 0;
