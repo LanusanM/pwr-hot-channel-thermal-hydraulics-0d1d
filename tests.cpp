@@ -76,6 +76,24 @@ int main() {
 
     std::vector<double> T_past = conduction_pastille(27440., 500., 10, p);
     std::cout << "T centre pastille = " << T_past[0] << std::endl;  // 1227.87
+
+
+        // ---- pas_pastille (transitoire) ----
+    std::vector<double> T_anneaux(10, 500.);   // 10 anneaux à 500 °C
+    double dt_past = 0.1;
+    double t_past = 0.;
+
+    std::vector<double> instants = {1., 5., 20., 60.};
+    for (double t_cible : instants) {
+        int nb_pas = std::round((t_cible - t_past) / dt_past);
+        for (int i = 0; i < nb_pas; i++) {
+            pas_pastille(T_anneaux, 27440., 500., dt_past, p);
+        }
+        t_past = t_cible;
+        std::cout << "pastille t = " << t_past << " s : T centre = " << T_anneaux[0] << std::endl;
+    }
+    // attendu : 664.67 / 1068.54 / 1226.64 / 1227.87
+    
             
     
     return 0;

@@ -1,0 +1,18 @@
+# Fichiers de compilation
+*.o
+*.d
+
+# Executables
+run
+tests
+
+# Sorties de simulation
+*.csv
+*.png
+
+# Python
+__pycache__/
+
+# macOS / éditeurs
+.DS_Store
+.vscode/
