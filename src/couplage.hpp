@@ -1,5 +1,13 @@
 #pragma once
 #include "canal.hpp"
 
+
+struct EtatCoeur {
+    double n;                                     // puissance relative
+    double C;                                     // précurseurs
+    std::vector<double> T_canal;                  // T eau en sortie de chaque maille (N valeurs)
+    std::vector<std::vector<double>> T_pastille;  // T_pastille[i][j] : maille i, anneau j
+};
+
 double temperature_surface_pastille(double T_eau, double q_lin, const Parametres& p);
 std::vector<double> puissance_lineique(double n, const Parametres& p);
