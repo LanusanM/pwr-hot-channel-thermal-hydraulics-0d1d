@@ -96,6 +96,16 @@ int main() {
     // attendu : 664.67 / 1068.54 / 1226.64 / 1227.87
 
     std::cout << "T surface pastille = " << temperature_surface_pastille(310., 20000., p) << std::endl;  // 508.72
+
+    std::vector<double> q_lin = puissance_lineique(1., p);
+    std::cout << "q_lin maille 0 = " << q_lin[0] << std::endl;   // 4346.07
+    std::cout << "q_lin maille 4 = " << q_lin[4] << std::endl;   // 27440
+
+    double somme_q = 0.;
+    for (int i = 0; i < p.N; i++) somme_q += q_lin[i] * p.H / p.N;
+    std::cout << "somme q_lin*dz = " << somme_q << std::endl;    // 65000
+
+    std::cout << "q_lin maille 4 (n=1.1) = " << puissance_lineique(1.1, p)[4] << std::endl;  // 30184
     
             
     
