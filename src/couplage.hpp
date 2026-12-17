@@ -1,5 +1,7 @@
 #pragma once
 #include "canal.hpp"
+#include "cinetique.hpp"
+
 
 
 struct EtatCoeur {
@@ -11,3 +13,4 @@ struct EtatCoeur {
 
 double temperature_surface_pastille(double T_eau, double q_lin, const Parametres& p);
 std::vector<double> puissance_lineique(double n, const Parametres& p);
+EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc);
