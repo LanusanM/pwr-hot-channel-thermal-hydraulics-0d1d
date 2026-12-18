@@ -90,3 +90,33 @@ double temperature_moderateur_moyenne(const EtatCoeur& etat, const Parametres& p
     return somme / p.N;
 }
 
+
+void pas_couple(EtatCoeur& etat, double rho_ext, double T_comb0, double T_mod0,
+                double dt, const Parametres& p, const ParametresCinetique& pc) {
+
+    double T_comb = temperature_combustible_moyenne(etat);
+    double T_mod  = temperature_moderateur_moyenne(etat, p);
+
+    double rho_cr = reactivite_contre_reaction(T_comb, T_mod, pc)
+                  - reactivite_contre_reaction(T_comb0, T_mod0, pc);
+    double rho = rho_ext + rho_cr;
+
+    pas_cinetique(etat.n, etat.C, rho, dt, pc);
+
+    std::vector<double> q_lin = puissance_lineique(etat.n, p);
+
+    for (int i = 0; i < p.N; i++) {
+        double T_entree_maille;
+        if (i == 0) {
+            T_entree_maille = p.T_entree;
+        } else {
+            T_entree_maille = etat.T_canal[i - 1];
+        }
+        double T_eau = (T_entree_maille + etat.T_canal[i]) / 2.;
+        double T_surf = temperature_surface_pastille(T_eau, q_lin[i], p);
+        pas_pastille(etat.T_pastille[i], q_lin[i], T_surf, dt, p);
+    }
+
+    pas_canal(etat.T_canal, etat.n * p.puissance, dt, p);
+}
+
