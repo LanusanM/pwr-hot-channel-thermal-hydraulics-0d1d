@@ -106,8 +106,12 @@ int main() {
     std::cout << "somme q_lin*dz = " << somme_q << std::endl;    // 65000
 
     std::cout << "q_lin maille 4 (n=1.1) = " << puissance_lineique(1.1, p)[4] << std::endl;  // 30184
-    
-            
+
+    EtatCoeur etat = etat_initial(10, p, pc);
+    std::cout << "T centre pastille maille 4 = " << etat.T_pastille[4][0] << std::endl;            // 1307.17
+    std::cout << "T comb moyenne = " << temperature_combustible_moyenne(etat) << std::endl;     // 724.05
+    std::cout << "T mod moyenne  = " << temperature_moderateur_moyenne(etat, p) << std::endl;   // 309.70
+      
     
     return 0;
 
