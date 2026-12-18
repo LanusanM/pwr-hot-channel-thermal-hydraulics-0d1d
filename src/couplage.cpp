@@ -59,3 +59,34 @@ EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc
     return etat;
 }
 
+
+
+double temperature_combustible_moyenne(const EtatCoeur& etat) {
+    int N = etat.T_pastille.size();
+    int M = etat.T_pastille[0].size();
+
+    double somme = 0.;
+    for (int i = 0; i < N; i++) {
+        double T_maille = 0.;
+        for (int j = 0; j < M; j++) {
+            T_maille += etat.T_pastille[i][j] * (2. * j + 1.) / (M * M);
+        }
+        somme += T_maille;
+    }
+    return somme / N;
+}
+
+double temperature_moderateur_moyenne(const EtatCoeur& etat, const Parametres& p) {
+    double somme = 0.;
+    for (int i = 0; i < p.N; i++) {
+        double T_entree_maille;
+        if (i == 0) {
+            T_entree_maille = p.T_entree;
+        } else {
+            T_entree_maille = etat.T_canal[i - 1];
+        }
+        somme += (T_entree_maille + etat.T_canal[i]) / 2.;
+    }
+    return somme / p.N;
+}
+

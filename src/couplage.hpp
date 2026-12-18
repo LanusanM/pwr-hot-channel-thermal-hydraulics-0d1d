@@ -14,3 +14,5 @@ struct EtatCoeur {
 double temperature_surface_pastille(double T_eau, double q_lin, const Parametres& p);
 std::vector<double> puissance_lineique(double n, const Parametres& p);
 EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc);
+double temperature_combustible_moyenne(const EtatCoeur& etat);
+double temperature_moderateur_moyenne(const EtatCoeur& etat, const Parametres& p);
