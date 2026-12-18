@@ -1,4 +1,5 @@
 #include <cmath>
+#include <fstream> 
 #include "couplage.hpp"
 #include "constantes.hpp"
 #include "cinetique.hpp"
@@ -118,5 +119,42 @@ void pas_couple(EtatCoeur& etat, double rho_ext, double T_comb0, double T_mod0,
     }
 
     pas_canal(etat.T_canal, etat.n * p.puissance, dt, p);
+}
+
+
+
+
+
+void transitoire_couple_csv(double rho_ext, double t_final, double dt,
+                            const Parametres& p, const ParametresCinetique& pc,
+                            std::string nom_fichier) {
+
+    EtatCoeur etat = etat_initial(10, p, pc);
+    double T_comb0 = temperature_combustible_moyenne(etat);
+    double T_mod0  = temperature_moderateur_moyenne(etat, p);
+
+    std::ofstream fichier(nom_fichier);
+    fichier << "t,n,T_comb,T_mod,T_centre_max,T_sortie" << std::endl;
+
+    int nb_pas = std::round(t_final / dt);
+    for (int k = 0; k <= nb_pas; k++) {
+        if (k > 0) {
+            pas_couple(etat, rho_ext, T_comb0, T_mod0, dt, p, pc);
+        }
+
+        double T_centre_max = etat.T_pastille[0][0];
+        for (int i = 1; i < p.N; i++) {
+            if (etat.T_pastille[i][0] > T_centre_max) {
+                T_centre_max = etat.T_pastille[i][0];
+            }
+        }
+
+        fichier << k * dt << ","
+                << etat.n << ","
+                << temperature_combustible_moyenne(etat) << ","
+                << temperature_moderateur_moyenne(etat, p) << ","
+                << T_centre_max << ","
+                << etat.T_canal[p.N - 1] << std::endl;
+    }
 }
 

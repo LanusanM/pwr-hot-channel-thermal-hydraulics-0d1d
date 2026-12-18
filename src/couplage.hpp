@@ -18,3 +18,5 @@ double temperature_combustible_moyenne(const EtatCoeur& etat);
 double temperature_moderateur_moyenne(const EtatCoeur& etat, const Parametres& p);
 void pas_couple(EtatCoeur& etat, double rho_ext, double T_comb0, double T_mod0,
                 double dt, const Parametres& p, const ParametresCinetique& pc);
+void transitoire_couple_csv(double rho_ext, double t_final, double dt,const Parametres& p, 
+                            const ParametresCinetique& pc,std::string nom_fichier);
