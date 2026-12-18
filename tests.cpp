@@ -120,6 +120,15 @@ int main() {
 
     std::cout << "CHF W-3 (x=-0.2) = " << flux_critique_W3(-0.2, p) << std::endl;   // 4.12519e+06
     std::cout << "CHF W-3 (x=0)    = " << flux_critique_W3(0., p) << std::endl;     // 2.21339e+06
+
+    // on fait avancer etat de 100 s avec le couplage
+    double T_comb0 = temperature_combustible_moyenne(etat);
+    double T_mod0  = temperature_moderateur_moyenne(etat, p);
+    for (int k = 0; k < 10000; k++) {
+        pas_couple(etat, 0.1 * pc.beta, T_comb0, T_mod0, 0.01, p, pc);
+    }
+    std::cout << "n a 100 s        = " << etat.n << std::endl;              // 1.0388
+    std::cout << "DNBR min a 100 s = " << dnbr_min(etat, p) << std::endl;   // 4.081
       
     
     return 0;
