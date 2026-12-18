@@ -7,6 +7,7 @@
 #include "thomas.hpp"
 #include "crayon.hpp"
 #include "couplage.hpp"
+#include "dnbr.hpp"
 
 
 
@@ -116,6 +117,9 @@ int main() {
     std::cout << "couple.csv ecrit" << std::endl;
     // 1re ligne : 0,1,724.05,309.70,1313.25,329.39
     // derniere  : 100,1.0388,740.88,310.46,1352.91,330.92
+
+    std::cout << "CHF W-3 (x=-0.2) = " << flux_critique_W3(-0.2, p) << std::endl;   // 4.12519e+06
+    std::cout << "CHF W-3 (x=0)    = " << flux_critique_W3(0., p) << std::endl;     // 2.21339e+06
       
     
     return 0;

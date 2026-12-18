@@ -2,6 +2,7 @@
 #include <cmath>
 #include "constantes.hpp"
 #include "canal.hpp"
+#include "couplage.hpp"
 
 
 double flux_critique_W3(double x_e, const Parametres& p) {
@@ -18,4 +19,31 @@ double flux_critique_W3(double x_e, const Parametres& p) {
     double F5 = 0.8258 + 0.0003413 * (p.h_f - h_in);
 
     return F1 * F2 * F3 * F4 * F5 * 1000.;          
+}
+
+
+double dnbr_min(const EtatCoeur& etat, const Parametres& p) {
+    std::vector<double> q_lin = puissance_lineique(etat.n, p);
+    double dnbr_minimum = 1e9;  
+
+    for (int i = 0; i < p.N; i++) {
+        double T_entree_maille;
+        if (i == 0) {
+            T_entree_maille = p.T_entree;
+        } else {
+            T_entree_maille = etat.T_canal[i - 1];
+        }
+        double T_eau = (T_entree_maille + etat.T_canal[i]) / 2.;
+
+        double h = p.h_f + p.cp / 1000. * (T_eau - p.T_sat);
+        double x_e = (h - p.h_f) / p.h_fg;
+
+        double q_flux = q_lin[i] / (pi * p.D);
+
+        double dnbr = flux_critique_W3(x_e, p) / q_flux;
+        if (dnbr < dnbr_minimum) {
+            dnbr_minimum = dnbr;
+        }
+    }
+    return dnbr_minimum;
 }
