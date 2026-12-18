@@ -34,6 +34,11 @@ struct Parametres {
     double rho_UO2 = 10400.; 
     double cp_UO2 = 300.;
 
+    double pression = 15.5;   // MPa
+    double T_sat = 344.8;     // °C
+    double h_f = 1630.;       // kJ/kg, enthalpie liquide saturé
+    double h_fg = 966.;       // kJ/kg, chaleur latente
+
 };
 
 
