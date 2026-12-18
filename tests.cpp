@@ -111,6 +111,11 @@ int main() {
     std::cout << "T centre pastille maille 4 = " << etat.T_pastille[4][0] << std::endl;            // 1307.17
     std::cout << "T comb moyenne = " << temperature_combustible_moyenne(etat) << std::endl;     // 724.05
     std::cout << "T mod moyenne  = " << temperature_moderateur_moyenne(etat, p) << std::endl;   // 309.70
+
+    transitoire_couple_csv(0.1 * pc.beta, 100., 0.01, p, pc, "couple.csv");
+    std::cout << "couple.csv ecrit" << std::endl;
+    // 1re ligne : 0,1,724.05,309.70,1313.25,329.39
+    // derniere  : 100,1.0388,740.88,310.46,1352.91,330.92
       
     
     return 0;
