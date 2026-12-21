@@ -129,6 +129,8 @@ int main() {
     }
     std::cout << "n a 100 s        = " << etat.n << std::endl;              // 1.0388
     std::cout << "DNBR min a 100 s = " << dnbr_min(etat, p) << std::endl;   // 4.081
+
+    transitoire_couple_csv(0.8 * pc.beta, 10., 0.001, p, pc, "ejection.csv");
       
     
     return 0;
