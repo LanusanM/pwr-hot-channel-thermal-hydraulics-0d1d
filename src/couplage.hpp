@@ -20,3 +20,6 @@ void pas_couple(EtatCoeur& etat, double rho_ext, double T_comb0, double T_mod0,
                 double dt, const Parametres& p, const ParametresCinetique& pc);
 void transitoire_couple_csv(double rho_ext, double t_final, double dt,const Parametres& p, 
                             const ParametresCinetique& pc,std::string nom_fichier);
+void transitoire_perte_debit_csv(double tau_pompe, double t_arret, double t_final, double dt,
+                                 const Parametres& p, const ParametresCinetique& pc,
+                                 std::string nom_fichier);
