@@ -132,7 +132,7 @@ int main() {
 
     transitoire_couple_csv(0.8 * pc.beta, 10., 0.001, p, pc, "ejection.csv");
 
-        transitoire_perte_debit_csv(5., 1., 10., 0.01, p, pc, "perte_debit.csv");
+    transitoire_perte_debit_csv(5., 1., 10., 0.01, p, pc, "perte_debit.csv");
     std::cout << "perte_debit.csv ecrit" << std::endl;
     // t=0.5 : debit 0.2727, n 0.9718, T sortie 330.25, DNBR 4.153
     // t=1   : debit 0.25,   n 0.1418, T sortie 332.09, DNBR 27.08
