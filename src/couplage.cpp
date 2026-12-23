@@ -135,7 +135,7 @@ void transitoire_couple_csv(double rho_ext, double t_final, double dt,
     double T_mod0  = temperature_moderateur_moyenne(etat, p);
 
     std::ofstream fichier(nom_fichier);
-    fichier << "t,n,T_comb,T_mod,T_centre_max,T_sortie" << std::endl;
+        fichier << "t,n,T_comb,T_mod,T_centre_max,T_sortie,DNBR" << std::endl;
 
     int nb_pas = std::round(t_final / dt);
     for (int k = 0; k <= nb_pas; k++) {
@@ -155,7 +155,8 @@ void transitoire_couple_csv(double rho_ext, double t_final, double dt,
                 << temperature_combustible_moyenne(etat) << ","
                 << temperature_moderateur_moyenne(etat, p) << ","
                 << T_centre_max << ","
-                << etat.T_canal[p.N - 1] << std::endl;
+                << etat.T_canal[p.N - 1] << ","
+                << dnbr_min(etat, p) << std::endl;
     }
 }
 

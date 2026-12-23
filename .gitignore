@@ -8,7 +8,6 @@ tests
 
 # Sorties de simulation
 *.csv
-*.png
 
 # Python
 __pycache__/
