@@ -15,6 +15,8 @@ struct ParametresCinetique {
     double T_entree = 290. ;
     double tau_mod = 2.;
 
+    std::vector<double> beta_i   = {0.000215, 0.001424, 0.001274, 0.002568, 0.000748, 0.000273};
+    std::vector<double> lambda_i = {0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01};   // 1/s
 
 };
 
