@@ -29,4 +29,5 @@ void pas_cinetique(double& n, double& C, double rho, double dt, const Parametres
 double puissance_couplee(double rho_ext, double t_final, double dt, const ParametresCinetique& pc);
 double puissance_couplee_inertie(double rho_ext, double t_final, double dt, const ParametresCinetique& pc);
 void transitoire_csv(double rho_ext, double t_final, double dt, const ParametresCinetique& pc, const std::string& nom_fichier);
+void pas_cinetique_6g(double& n, std::vector<double>& C, double rho, double dt, const ParametresCinetique& pc);
 

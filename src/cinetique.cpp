@@ -125,3 +125,29 @@ void transitoire_csv(double rho_ext, double t_final, double dt, const Parametres
         }
     }
 }
+
+
+void pas_cinetique_6g(double& n, std::vector<double>& C, double rho, double dt, const ParametresCinetique& pc) {
+    double L = pc.temps_generation;
+
+    // beta total = somme des 6 groupes
+    double beta_tot = 0.;
+    for (int i = 0; i < 6; i++) {
+        beta_tot += pc.beta_i[i];
+    }
+
+    // Euler implicite : on écrit n_nouveau = numerateur / denominateur
+    double numerateur = n;
+    double denominateur = 1. - dt * (rho - beta_tot) / L;
+    for (int i = 0; i < 6; i++) {
+        double facteur = dt * pc.lambda_i[i] / (1. + dt * pc.lambda_i[i]);
+        numerateur   += facteur * C[i];
+        denominateur -= facteur * dt * pc.beta_i[i] / L;
+    }
+    n = numerateur / denominateur;
+
+    // mise à jour des 6 groupes avec le nouveau n
+    for (int i = 0; i < 6; i++) {
+        C[i] = (C[i] + dt * pc.beta_i[i] / L * n) / (1. + dt * pc.lambda_i[i]);
+    }
+}
