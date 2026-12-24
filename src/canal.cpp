@@ -2,6 +2,7 @@
 #include <cmath>
 #include "canal.hpp"
 #include "constantes.hpp"
+#include "eau.hpp"
 
 
 double temperature_sortie(const Parametres& p) {
@@ -116,13 +117,18 @@ double section_passage(const Parametres& p) {
 void pas_canal(std::vector<double>& T, double puissance, double dt, const Parametres& p) {
     std::vector<double> w = poids_cosinus(p);
     double dz = p.H / p.N;
-    double M  = p.rho_eau * section_passage(p) * dz * p.cp;  // capacité thermique d'une maille [J/K]
-    double F  = p.debit * p.cp;                               // flux d'enthalpie par degré [W/K]
 
-    double T_dessous = p.T_entree;  // pour la maille 0, l'eau vient de l'entrée
+    double T_dessous = p.T_entree;  
     for (int i = 0; i < p.N; i++) {
-        double q = puissance * w[i];  // chaleur reçue par la maille [W]
+        // propriétés IF97 à la température actuelle de la maille
+        double rho_i = masse_volumique(T[i], p.pression);
+        double cp_i  = capacite_thermique(T[i], p.pression);
+
+        double M = rho_i * section_passage(p) * dz * cp_i;  
+        double F = p.debit * cp_i;                          
+
+        double q = puissance * w[i];  
         T[i] = (M / dt * T[i] + F * T_dessous + q) / (M / dt + F);
-        T_dessous = T[i];             
+        T_dessous = T[i];
     }
 }

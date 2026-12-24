@@ -6,13 +6,13 @@ Code thermohydraulique 0D/1D en C++17 pour le canal chaud d'un REP, couplé à l
 
 Le code suit un crayon combustible et le canal d'eau qui l'entoure, sur toute la hauteur du cœur (3,66 m découpés en 10 mailles). Le crayon dégage 65 kW avec un profil axial en cosinus.
 
-Côté eau, un bilan d'énergie est écrit sur chaque maille (volumes finis, upwind, Euler implicite). L'eau entre à 290 °C et ressort vers 329 °C.
+Côté eau, un bilan d'énergie est écrit sur chaque maille (volumes finis, upwind, Euler implicite). La masse volumique, la capacité thermique et l'enthalpie de l'eau sont calculées avec la formulation IAPWS-IF97 (région 1), à 155 bar. L'eau entre à 290 °C et ressort vers 327 °C.
 
 Côté crayon, l'échange eau-gaine est calculé avec Dittus-Boelter, la gaine et le jeu de façon analytique, et la pastille en volumes finis sur des anneaux. Le système obtenu est tridiagonal et résolu par l'algorithme de Thomas. Au point chaud, le centre de la pastille atteint environ 1310 °C.
 
 La puissance est donnée par la cinétique ponctuelle à 6 groupes de précurseurs (données de l'U-235), en Euler implicite. La réactivité tient compte de l'effet Doppler et de la température du modérateur, calculées à partir des températures réelles du crayon et de l'eau à chaque pas de temps.
 
-La marge à la crise d'ébullition est évaluée par le DNBR, avec la corrélation W-3. À puissance nominale, le DNBR minimum vaut 4,3.
+La marge à la crise d'ébullition est évaluée par le DNBR, avec la corrélation W-3. À puissance nominale, le DNBR minimum vaut 4,9.
 
 ## Scénarios
 
@@ -38,7 +38,7 @@ Les trois scénarios partent du même point : le cœur à puissance nominale, en
 
 **La modélisation.** On utilise la même fonction que pour l'insertion, avec un échelon de 0,8 β à t = 0. L'éjection est donc supposée instantanée, ce qui est conservatif (une vraie éjection dure environ 0,1 s). Le pic de puissance ne dure que quelques millisecondes : le pas de temps est réduit à 0,001 s pour bien le capter, sur 10 s de simulation.
 
-**Ce qu'on observe.** La puissance est multipliée par 3 en environ 20 ms. Le combustible chauffe aussitôt et l'effet Doppler casse le pic, puis la puissance se stabilise vers 1,3 fois la valeur nominale. Le DNBR descend à 1,30, au niveau de la limite de sûreté : c'est le moment le plus critique de l'accident.
+**Ce qu'on observe.** La puissance est multipliée par 3,2 en environ 20 ms. Le combustible chauffe aussitôt et l'effet Doppler casse le pic, puis la puissance se stabilise vers 1,3 fois la valeur nominale. Le DNBR descend à 1,48 au moment du pic, ce qui reste au-dessus de la limite de sûreté : c'est le moment le plus critique de l'accident.
 
 ![Ejection](ejection.png)
 
@@ -48,7 +48,7 @@ Les trois scénarios partent du même point : le cœur à puissance nominale, en
 
 **La modélisation.** La fonction `transitoire_perte_debit_csv` fait varier le débit à chaque pas de temps selon la loi de ralentissement des pompes : débit(t) = débit initial / (1 + t / τ), avec τ = 5 s. Pour cela, elle crée à chaque pas une copie des paramètres avec le nouveau débit, ce qui met aussi à jour le coefficient d'échange eau-gaine et le flux critique. L'arrêt d'urgence est modélisé par une réactivité de −5000 pcm (−0,05) appliquée d'un coup à t = 1 s. Simulation sur 10 s avec un pas de 0,01 s.
 
-**Ce qu'on observe.** Pendant la première seconde, le débit baisse alors que la puissance est encore élevée : le DNBR diminue jusqu'à 4,08. Dès la chute des barres, la puissance s'effondre à environ 14 % puis continue de baisser, et la marge remonte fortement. Sans arrêt d'urgence, l'eau finirait par bouillir.
+**Ce qu'on observe.** Pendant la première seconde, le débit baisse alors que la puissance est encore élevée : le DNBR diminue jusqu'à 4,6. Dès la chute des barres, la puissance s'effondre à environ 14 % puis continue de baisser, et la marge remonte fortement. Sans arrêt d'urgence, l'eau finirait par bouillir.
 
 ![Perte de débit](perte_debit.png)
 
@@ -62,6 +62,7 @@ src/cinetique.*        cinétique ponctuelle et contre-réactions
 src/thomas.*           solveur tridiagonal
 src/couplage.*         couplage puissance / thermique et scénarios
 src/dnbr.*             flux critique W-3 et DNBR
+src/eau.*              propriétés de l'eau IAPWS-IF97
 src/main.cpp           lance les trois scénarios
 tests.cpp              tests de chaque fonction avec les valeurs attendues
 plot/trace.py          tracé des scénarios

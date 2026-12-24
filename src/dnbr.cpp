@@ -3,6 +3,7 @@
 #include "constantes.hpp"
 #include "canal.hpp"
 #include "couplage.hpp"
+#include "eau.hpp"
 
 
 double flux_critique_W3(double x_e, const Parametres& p) {
@@ -10,7 +11,7 @@ double flux_critique_W3(double x_e, const Parametres& p) {
     double A = section_passage(p);
     double G = p.debit / A;                         
     double Dh = 4. * A / (pi * p.D);                
-    double h_in = p.h_f + p.cp / 1000. * (p.T_entree - p.T_sat);   
+    double h_in = enthalpie(p.T_entree, p.pression) / 1000.;   // kJ/kg, IF97
 
     double F1 = (2.022 - 0.06238 * P) + (0.1722 - 0.01427 * P) * std::exp((18.177 - 0.5987 * P) * x_e);
     double F2 = (0.1484 - 1.596 * x_e + 0.1729 * x_e * std::fabs(x_e)) * 2.326 * G + 3271.;
@@ -35,7 +36,7 @@ double dnbr_min(const EtatCoeur& etat, const Parametres& p) {
         }
         double T_eau = (T_entree_maille + etat.T_canal[i]) / 2.;
 
-        double h = p.h_f + p.cp / 1000. * (T_eau - p.T_sat);
+        double h = enthalpie(T_eau, p.pression) / 1000.;   // kJ/kg, IF97
         double x_e = (h - p.h_f) / p.h_fg;
 
         double q_flux = q_lin[i] / (pi * p.D);

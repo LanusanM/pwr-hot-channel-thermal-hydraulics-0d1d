@@ -31,7 +31,7 @@ std::vector<double> puissance_lineique(double n, const Parametres& p) {
 
 
 
-EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc){
+EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc) {
     double n = 1.;
     std::vector<double> C(6);
     for (int i = 0; i < 6; i++) {
@@ -41,20 +41,25 @@ EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc
     std::vector<double> profil_init = profil_temperature_cosinus(p);
     std::vector<double> T_canal(profil_init.begin() + 1, profil_init.end());
 
-    std::vector<double> q_lin = puissance_lineique(n, p);
-    std::vector<std::vector<double>> T_pastille(p.N);   
+    // convergence vers le régime permanent avec les propriétés IF97
+    for (int k = 0; k < 200; k++) {
+        pas_canal(T_canal, p.puissance, 1., p);
+    }
 
-    for (int i = 0; i< p.N ; i++) {
+    std::vector<double> q_lin = puissance_lineique(n, p);
+    std::vector<std::vector<double>> T_pastille(p.N);
+
+    for (int i = 0; i < p.N; i++) {
         double T_entree_maille;
         if (i == 0) {
             T_entree_maille = p.T_entree;
         } else {
             T_entree_maille = T_canal[i - 1];
         }
-        double T_eau = (T_entree_maille + T_canal[i]) / 2.;  
+        double T_eau = (T_entree_maille + T_canal[i]) / 2.;
         double T_surf = temperature_surface_pastille(T_eau, q_lin[i], p);
         T_pastille[i] = conduction_pastille(q_lin[i], T_surf, M, p);
-    }   
+    }
 
     EtatCoeur etat;
     etat.n = n;
