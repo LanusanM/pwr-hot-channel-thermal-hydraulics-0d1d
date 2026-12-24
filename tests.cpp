@@ -8,6 +8,7 @@
 #include "crayon.hpp"
 #include "couplage.hpp"
 #include "dnbr.hpp"
+#include "eau.hpp"
 
 
 
@@ -155,6 +156,15 @@ int main() {
         std::cout << "6 groupes t = " << t_cible << " s : n = " << n6 << std::endl;
     }
     // attendu : 1.1132 / 1.1478 / 1.3423
+
+    std::cout.precision(9);
+    std::cout << "IF97 v (300 K, 3 MPa)  = " << 1. / masse_volumique(26.85, 3.) << std::endl;   // 0.00100215168
+    std::cout << "IF97 h (300 K, 3 MPa)  = " << enthalpie(26.85, 3.) << std::endl;              // 115331.273
+    std::cout.precision(6);
+    std::cout << "rho (290 C, 155 bar) = " << masse_volumique(290., 15.5) << std::endl;      // 746.201
+    std::cout << "cp  (290 C, 155 bar) = " << capacite_thermique(290., 15.5) << std::endl;   // 5242.85
+    std::cout << "rho (330 C, 155 bar) = " << masse_volumique(330., 15.5) << std::endl;      // 651.527
+    std::cout << "cp  (330 C, 155 bar) = " << capacite_thermique(330., 15.5) << std::endl;   // 6759.02
       
     
     return 0;
