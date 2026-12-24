@@ -30,7 +30,7 @@ test: tests
 	./tests
 
 clean:
-	rm -f src/*.o src/*.d tests.o tests.d $(EXE) tests
+	rm -f src/*.o src/*.d tests.o tests.d $(EXE) tests *.csv
 
 .PHONY: test clean
 

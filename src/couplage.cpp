@@ -33,7 +33,10 @@ std::vector<double> puissance_lineique(double n, const Parametres& p) {
 
 EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc){
     double n = 1.;
-    double C = pc.beta / (pc.temps_generation * pc.lambda_prec);
+    std::vector<double> C(6);
+    for (int i = 0; i < 6; i++) {
+        C[i] = pc.beta_i[i] / (pc.temps_generation * pc.lambda_i[i]);
+    }
 
     std::vector<double> profil_init = profil_temperature_cosinus(p);
     std::vector<double> T_canal(profil_init.begin() + 1, profil_init.end());
@@ -41,7 +44,7 @@ EtatCoeur etat_initial(int M, const Parametres& p, const ParametresCinetique& pc
     std::vector<double> q_lin = puissance_lineique(n, p);
     std::vector<std::vector<double>> T_pastille(p.N);   
 
-    for (int i = 0; i< M ; i++) {
+    for (int i = 0; i< p.N ; i++) {
         double T_entree_maille;
         if (i == 0) {
             T_entree_maille = p.T_entree;
@@ -103,7 +106,7 @@ void pas_couple(EtatCoeur& etat, double rho_ext, double T_comb0, double T_mod0,
                   - reactivite_contre_reaction(T_comb0, T_mod0, pc);
     double rho = rho_ext + rho_cr;
 
-    pas_cinetique(etat.n, etat.C, rho, dt, pc);
+    pas_cinetique_6g(etat.n, etat.C, rho, dt, pc);
 
     std::vector<double> q_lin = puissance_lineique(etat.n, p);
 

@@ -6,7 +6,7 @@
 
 struct EtatCoeur {
     double n;                                     // puissance relative
-    double C;                                     // précurseurs
+    std::vector<double> C;   // 6 groupes de précurseurs                                    // précurseurs
     std::vector<double> T_canal;                  // T eau en sortie de chaque maille (N valeurs)
     std::vector<std::vector<double>> T_pastille;  // T_pastille[i][j] : maille i, anneau j
 };
