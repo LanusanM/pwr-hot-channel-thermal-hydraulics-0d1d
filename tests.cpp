@@ -137,6 +137,24 @@ int main() {
     // t=0.5 : debit 0.2727, n 0.9718, T sortie 330.25, DNBR 4.153
     // t=1   : debit 0.25,   n 0.1418, T sortie 332.09, DNBR 27.08
     // t=10  : debit 0.1,    n 0.0819, T sortie 299.60, DNBR 40.19
+
+    double n6 = 1.;
+    std::vector<double> C6(6);
+    for (int i = 0; i < 6; i++) {
+        C6[i] = pc.beta_i[i] / (pc.temps_generation * pc.lambda_i[i]);   // équilibre
+    }
+    double rho6 = 0.1 * 0.006502;
+    double dt6 = 0.001;
+    int k6 = 0;
+    std::vector<double> instants6 = {0.05, 1., 10.};
+    for (double t_cible : instants6) {
+        int nb = std::round(t_cible / dt6);
+        for (; k6 < nb; k6++) {
+            pas_cinetique_6g(n6, C6, rho6, dt6, pc);
+        }
+        std::cout << "6 groupes t = " << t_cible << " s : n = " << n6 << std::endl;
+    }
+    // attendu : 1.1132 / 1.1478 / 1.3423
       
     
     return 0;
