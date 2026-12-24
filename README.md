@@ -1,10 +1,10 @@
 # pwr-hot-channel-thermal-hydraulics-0d1d
 
-Code thermohydraulique 0D/1D en C++17 pour le canal chaud d'un REP, couplé à la cinétique ponctuelle. Projet réalisé dans le cadre de la 3A à l'ENSEIRB-MATMECA, pour appliquer la méthode des volumes finis à un problème de thermohydraulique.
+Code thermohydraulique 0D/1D en C++ pour le canal chaud d'un REP, couplé à la cinétique ponctuelle. Projet réalisé dans le cadre de la 3A à l'ENSEIRB-MATMECA, pour appliquer la méthode des volumes finis à un problème de thermohydraulique.
 
 ## Ce qui est modélisé
 
-Le code suit un crayon combustible et le canal d'eau qui l'entoure, sur toute la hauteur du cœur (3,66 m découpés en 10 mailles). Le crayon dégage 65 kW avec un profil axial en cosinus.
+Le code suit un crayon combustible et le canal d'eau qui l'entoure, sur toute la hauteur du cœur. Le crayon dégage 65 kW avec un profil axial en cosinus.
 
 Côté eau, un bilan d'énergie est écrit sur chaque maille (volumes finis, upwind, Euler implicite). L'eau entre à 290 °C et ressort vers 329 °C.
 
