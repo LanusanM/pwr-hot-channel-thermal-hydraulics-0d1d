@@ -5,6 +5,7 @@
 # Executables
 run
 tests
+verification
 
 # Sorties de simulation
 *.csv
