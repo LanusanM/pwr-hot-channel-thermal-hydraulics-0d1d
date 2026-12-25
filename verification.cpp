@@ -5,6 +5,9 @@
 #include "canal.hpp"
 #include "cinetique.hpp"
 #include "crayon.hpp"
+#include "couplage.hpp"
+#include "eau.hpp"
+
 
 double ecart(double code, double theorie) {
     return 100. * (code - theorie) / theorie;   
@@ -29,6 +32,21 @@ double T_centre_pastille(int M, const Parametres& p) {
     std::vector<double> T(M, 500.);
     for (int k = 0; k < 1000; k++) pas_pastille(T, 27440., 500., 0.001, p);
     return T[0];
+}
+
+// Résout l'équation de Nordheim  rho = L*w + somme beta_i*w/(w+lambda_i)  par dichotomie
+double omega_nordheim(double rho, const ParametresCinetique& pc) {
+    double a = 1e-6, b = 1.;
+    for (int k = 0; k < 200; k++) {
+        double w = (a + b) / 2.;
+        double f = pc.temps_generation * w - rho;
+        for (int i = 0; i < 6; i++) {
+            f += pc.beta_i[i] * w / (w + pc.lambda_i[i]);
+        }
+        if (f > 0.) b = w;   // w trop grand
+        else        a = w;   // w trop petit
+    }
+    return (a + b) / 2.;
 }
 
 int main() {
@@ -87,6 +105,36 @@ int main() {
         std::cout << std::endl;
         erreur_prec = erreur;
     }
+
+
+        // ---- Cas 5 : période stable (Nordheim) ----
+    double beta_t = 0.;
+    for (int i = 0; i < 6; i++) beta_t += pc.beta_i[i];
+    double rho5 = 0.1 * beta_t;
+    double w_theorie = omega_nordheim(rho5, pc);
+
+    double n5 = 1.;
+    std::vector<double> C5(6);
+    for (int i = 0; i < 6; i++) C5[i] = pc.beta_i[i] / (pc.temps_generation * pc.lambda_i[i]);
+    double dt5 = 0.01;
+    double n_300 = 0.;
+    for (int k = 1; k <= 40000; k++) {            // jusqu'à 400 s
+        pas_cinetique_6g(n5, C5, rho5, dt5, pc);
+        if (k == 30000) n_300 = n5;              // t = 300 s
+    }
+    double w_code = std::log(n5 / n_300) / 100.;
+
+    std::cout << "Cas 5 - Periode stable (rho = 0.1 beta)" << std::endl;
+    std::cout << "  theorie : T = " << 1. / w_theorie << " s   code : T = " << 1. / w_code
+              << " s   ecart = " << ecart(w_code, w_theorie) << " %" << std::endl;
+
+    // ---- Cas 6 : bilan d'énergie global ----
+    EtatCoeur e6 = etat_initial(10, p, pc);
+    double dh_code = enthalpie(e6.T_canal[p.N - 1], p.pression) - enthalpie(p.T_entree, p.pression);
+    double dh_theorie = p.puissance / p.debit;
+    std::cout << "Cas 6 - Bilan d'energie (h sortie - h entree)" << std::endl;
+    std::cout << "  theorie = " << dh_theorie << "  code = " << dh_code
+              << "  ecart = " << ecart(dh_code, dh_theorie) << " %" << std::endl;
 
     return 0;
 }

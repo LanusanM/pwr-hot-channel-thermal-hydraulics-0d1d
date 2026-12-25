@@ -124,8 +124,9 @@ void pas_canal(std::vector<double>& T, double puissance, double dt, const Parame
         double rho_i = masse_volumique(T[i], p.pression);
         double cp_i  = capacite_thermique(T[i], p.pression);
 
-        double M = rho_i * section_passage(p) * dz * cp_i;  
-        double F = p.debit * cp_i;                          
+        double M = rho_i * section_passage(p) * dz * cp_i; 
+        double cp_F = capacite_thermique((T_dessous + T[i]) / 2., p.pression);
+        double F = p.debit * cp_F;                          
 
         double q = puissance * w[i];  
         T[i] = (M / dt * T[i] + F * T_dessous + q) / (M / dt + F);
